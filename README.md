@@ -1,71 +1,220 @@
-# Getting Started with Create React App
+# Outlook to SharePoint Sync
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A production-ready React application that syncs emails from Microsoft Outlook/365 to SharePoint lists as support tickets.
 
-## Available Scripts
+![CI/CD Status](https://github.com/username/outlook-sync/workflows/CI%2FCD%20Pipeline/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+- **Microsoft Integration**: Seamless authentication with Azure AD using MSAL
+- **Email Management**: Browse and select emails from Outlook inbox with search and filtering
+- **Dynamic Mapping**: Map email properties to SharePoint list columns with flexible field configuration
+- **Batch Processing**: Create multiple tickets simultaneously with progress tracking
+- **Error Handling**: Comprehensive error management with user-friendly messages
+- **Responsive Design**: Mobile-friendly interface with accessibility features
+- **Production Ready**: Docker support, CI/CD pipelines, and security best practices
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🏗️ Architecture
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Core Technologies
+- **Frontend**: React 18 with hooks and modern JavaScript
+- **Authentication**: Microsoft Authentication Library (MSAL) for Azure AD
+- **API Integration**: Microsoft Graph API for Outlook and SharePoint
+- **Styling**: CSS3 with custom design system and responsive layout
+- **Build Tool**: Create React App with optimized production builds
 
-### `npm test`
+### Key Components
+- `App.js` - Main application with error boundaries and state management
+- `DualLogin` - Microsoft authentication flow for Outlook and SharePoint
+- `EmailList` - Email browsing and selection interface
+- `SharePointSelector` - Site and list selection with dynamic loading
+- `FieldMapping` - Dynamic field mapping configuration
+- `CreateTicketsButton` - Batch ticket creation with progress tracking
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🛠️ Development Setup
 
-### `npm run build`
+### Prerequisites
+- Node.js 18+ and npm
+- Azure AD application registration
+- Microsoft 365 account with SharePoint access
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Installation
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/username/outlook-sync.git
+   cd outlook-sync
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-### `npm run eject`
+3. **Configure environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your Azure AD client ID and other settings
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. **Start development server**
+   ```bash
+   npm start
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Available Scripts
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+# Development
+npm start              # Start development server
+npm test              # Run tests in watch mode
+npm run test:coverage # Run tests with coverage report
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Code Quality
+npm run lint          # Run ESLint
+npm run lint:fix      # Fix ESLint issues automatically
+npm run format        # Format code with Prettier
 
-## Learn More
+# Production
+npm run build         # Build for production
+npm run serve         # Serve production build locally
+npm run analyze       # Analyze bundle size
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔧 Configuration
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Environment Variables
 
-### Code Splitting
+Create a `.env` file with the following variables:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```env
+# Required - Azure AD Configuration
+REACT_APP_AZURE_CLIENT_ID=your_azure_client_id_here
 
-### Analyzing the Bundle Size
+# Optional - Defaults provided
+REACT_APP_AZURE_AUTHORITY=https://login.microsoftonline.com/common
+REACT_APP_REDIRECT_URI=http://localhost:3000
+REACT_APP_GRAPH_BASE_URL=https://graph.microsoft.com/v1.0
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Azure AD App Registration
 
-### Making a Progressive Web App
+1. Register an application in Azure AD
+2. Configure redirect URIs for your environment
+3. Grant the following API permissions:
+   - Microsoft Graph: `User.Read`, `Mail.Read`, `Sites.ReadWrite.All`
+4. Enable public client flows if needed
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🚀 Deployment
 
-### Advanced Configuration
+### Docker Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+# Build Docker image
+docker build -t outlook-sync .
 
-### Deployment
+# Run with Docker Compose
+docker-compose up
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+# Access application at http://localhost:3000
+```
 
-### `npm run build` fails to minify
+### Azure Static Web Apps
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# outlook-sync
+The application is configured for deployment to Azure Static Web Apps:
+
+1. Fork this repository
+2. Create an Azure Static Web App resource
+3. Configure GitHub Actions with your deployment token
+4. Set environment variables in Azure portal
+
+### Manual Deployment
+
+```bash
+# Build for production
+npm run build
+
+# Deploy build folder to your hosting provider
+```
+
+## 🧪 Testing
+
+The application includes comprehensive test coverage:
+
+```bash
+# Run tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests for CI
+npm run test:ci
+```
+
+### Test Structure
+- Unit tests for utility functions
+- Component tests with React Testing Library
+- Error boundary testing
+- Mock implementations for Azure services
+
+## 🔒 Security
+
+### Security Features
+- Environment-based configuration
+- Content Security Policy headers
+- XSS protection
+- Secure authentication flow
+- Input validation and sanitization
+
+### Security Scanning
+- Automated dependency vulnerability scanning
+- Snyk security analysis in CI pipeline
+- Regular security audits
+
+## 📊 Monitoring
+
+### Error Tracking
+- Comprehensive error logging with context
+- Error boundaries to prevent crashes
+- User-friendly error messages
+
+### Performance
+- Optimized bundle size with code splitting
+- Lazy loading for improved performance
+- Production build optimizations
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Development Guidelines
+- Follow the existing code style (ESLint + Prettier)
+- Add tests for new functionality
+- Update documentation as needed
+- Ensure all CI checks pass
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+- 📧 Email: support@example.com
+- 💬 Issues: [GitHub Issues](https://github.com/username/outlook-sync/issues)
+- 📖 Documentation: [Wiki](https://github.com/username/outlook-sync/wiki)
+
+## 🙏 Acknowledgments
+
+- Microsoft Graph API for seamless integration
+- React community for excellent tooling
+- Contributors and testers
+
+---
+
+**Built with ❤️ using React and Microsoft Graph API**
